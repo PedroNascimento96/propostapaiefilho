@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposta Comercial | Pai e Filho Barbearia x Fluxe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0C0C0D;
+  --bg2:#101012;
+  --card:#141416;
+  --card2:#17171A;
+  --line:rgba(255,255,255,.08);
+  --line-strong:rgba(255,255,255,.14);
+  --txt:#EFEFEF;
+  --muted:#9A9AA0;
+  --orange:#F24E00;
+  --orange2:#FF7A3C;
+  --orange-soft:rgba(242,78,0,.13);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+::selection{background:var(--orange);color:#fff}
+body{
+  background:var(--bg);
+  color:var(--txt);
+  font-family:'Manrope',sans-serif;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:1;
+}
+.grid-bg{
+  position:fixed;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 95% 65% at 50% 0%,black 25%,transparent 78%);
+  pointer-events:none;z-index:0;
+}
+.glow{position:absolute;border-radius:50%;filter:blur(130px);pointer-events:none;z-index:0}
+.container{max-width:1100px;margin:0 auto;padding:0 clamp(20px,5vw,44px);position:relative;z-index:2}
+
+/* TOPBAR */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(12,12,13,.78);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:1100px;margin:0 auto;
+  padding:15px clamp(20px,5vw,44px);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.logo{font-weight:800;letter-spacing:.35em;font-size:18px;color:var(--orange)}
+.logo span{font-size:8.5px;letter-spacing:.19em;display:block;color:var(--muted);font-weight:600;margin-top:2px}
+.topbar-tag{font-size:11.5px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.topbar-tag b{color:var(--txt)}
+
+/* HERO */
+.hero{position:relative;padding:clamp(80px,13vw,150px) 0 clamp(56px,9vw,100px);overflow:hidden}
+.hero .glow.g1{width:560px;height:560px;background:rgba(242,78,0,.22);top:-200px;right:-140px}
+.hero .glow.g2{width:420px;height:420px;background:rgba(242,78,0,.09);bottom:-200px;left:-160px}
+.hero-num{
+  position:absolute;top:clamp(20px,5vw,50px);right:clamp(-10px,1vw,20px);
+  font-size:clamp(120px,22vw,260px);font-weight:800;letter-spacing:-.05em;
+  color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.06);
+  line-height:1;user-select:none;pointer-events:none;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--orange);font-weight:800;
+  border:1px solid rgba(242,78,0,.38);
+  background:var(--orange-soft);
+  padding:9px 18px;border-radius:100px;margin-bottom:30px;
+}
+.eyebrow::before{content:"";width:6px;height:6px;background:var(--orange);border-radius:50%;box-shadow:0 0 12px var(--orange)}
+.hero h1{
+  font-size:clamp(34px,5.8vw,64px);
+  font-weight:800;line-height:1.08;letter-spacing:-.025em;
+  max-width:860px;
+}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(100deg,var(--orange) 20%,var(--orange2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p.sub{
+  margin-top:26px;max-width:660px;
+  font-size:clamp(15px,1.8vw,18px);color:var(--muted);
+}
+.hero .meta{
+  margin-top:44px;display:flex;flex-wrap:wrap;gap:clamp(16px,3vw,32px);
+  font-size:12.5px;color:var(--muted);
+}
+.hero .meta strong{color:var(--txt);font-weight:700;display:block;font-size:14.5px;margin-top:2px}
+.hero .meta div{padding-right:clamp(16px,3vw,32px);border-right:1px solid var(--line)}
+.hero .meta div:last-child{border-right:none}
+.meta .k{letter-spacing:.16em;text-transform:uppercase;font-size:10.5px;font-weight:700}
+
+/* TICKER */
+.ticker-wrap{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;background:var(--bg2);position:relative;z-index:2}
+.ticker{display:flex;gap:0;white-space:nowrap;animation:scroll 30s linear infinite;width:max-content}
+.ticker span{
+  display:inline-flex;align-items:center;gap:14px;
+  padding:14px 28px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--muted);font-weight:700;
+}
+.ticker span::after{content:"";width:5px;height:5px;background:var(--orange);border-radius:50%;margin-left:14px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+section{padding:clamp(56px,9vw,104px) 0;position:relative}
+.sec-head{display:flex;align-items:baseline;gap:clamp(16px,3vw,30px);margin-bottom:20px}
+.sec-index{
+  font-size:clamp(40px,6vw,64px);font-weight:800;line-height:1;letter-spacing:-.04em;
+  color:transparent;-webkit-text-stroke:1px rgba(242,78,0,.5);
+  flex-shrink:0;
+}
+.sec-label{
+  font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--orange);font-weight:800;margin-bottom:10px;
+}
+.sec-title{
+  font-size:clamp(25px,3.6vw,40px);font-weight:800;letter-spacing:-.02em;
+  line-height:1.16;max-width:760px;
+}
+.sec-text{color:var(--muted);max-width:700px;font-size:clamp(14.5px,1.7vw,16.5px);margin-top:16px}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--line-strong) 18%,var(--line-strong) 82%,transparent)}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px;margin-top:48px}
+.stat{
+  background:linear-gradient(180deg,var(--card2),var(--card));
+  border:1px solid var(--line);border-radius:18px;
+  padding:clamp(22px,3vw,30px);position:relative;overflow:hidden;
+  transition:border-color .35s,transform .35s;
+}
+.stat:hover{border-color:rgba(242,78,0,.4);transform:translateY(-4px)}
+.stat::after{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--orange),transparent 70%)}
+.stat .num{font-size:clamp(30px,3.8vw,42px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.stat .num small{font-size:16px;color:var(--orange);font-weight:800}
+.stat .lbl{font-size:13px;color:var(--muted);margin-top:8px}
+
+/* CHART */
+.chart-card{
+  margin-top:48px;background:linear-gradient(180deg,var(--card2),var(--card));
+  border:1px solid var(--line);
+  border-radius:20px;padding:clamp(26px,4vw,40px);
+  position:relative;overflow:hidden;
+}
+.chart-card::before{content:"";position:absolute;top:-120px;right:-120px;width:300px;height:300px;background:rgba(242,78,0,.08);border-radius:50%;filter:blur(80px)}
+.chart-card h4{font-size:16px;font-weight:800;margin-bottom:4px}
+.chart-card>p{font-size:13.5px;color:var(--muted);margin-bottom:30px;max-width:560px}
+.bar-row{display:grid;grid-template-columns:minmax(150px,220px) 1fr 84px;align-items:center;gap:16px;margin-bottom:20px}
+.bar-row .name{font-size:13.5px;font-weight:600;color:var(--txt)}
+.bar-row .name small{display:block;color:var(--muted);font-weight:500;font-size:11.5px}
+.bar-track{background:rgba(255,255,255,.05);border-radius:100px;height:16px;overflow:hidden;position:relative}
+.bar-fill{
+  height:100%;border-radius:100px;width:0;
+  background:linear-gradient(90deg,rgba(242,78,0,.5),rgba(255,122,60,.5));
+  transition:width 1.4s cubic-bezier(.22,.9,.3,1);
+}
+.bar-fill.hot{
+  background:linear-gradient(90deg,#F24E00,#FF8A50);
+  box-shadow:0 0 18px rgba(242,78,0,.45);
+}
+.bar-row .val{font-size:13.5px;font-weight:800;text-align:right}
+.bar-row .val.hot{color:var(--orange)}
+.chart-note{
+  margin-top:10px;padding-top:20px;border-top:1px dashed rgba(255,255,255,.08);
+  font-size:13px;color:var(--muted);
+}
+.chart-note strong{color:var(--orange)}
+
+/* PILLARS */
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:48px}
+.pillar{
+  background:linear-gradient(180deg,var(--card2),var(--card));
+  border:1px solid var(--line);border-radius:20px;
+  padding:clamp(26px,3.5vw,34px);
+  transition:border-color .35s,transform .35s;
+  position:relative;overflow:hidden;
+}
+.pillar::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(400px 160px at 20% 0%,rgba(242,78,0,.08),transparent);
+  opacity:0;transition:opacity .4s;
+}
+.pillar:hover{border-color:rgba(242,78,0,.45);transform:translateY(-4px)}
+.pillar:hover::before{opacity:1}
+.pillar .icon{
+  width:46px;height:46px;border-radius:13px;background:var(--orange-soft);
+  border:1px solid rgba(242,78,0,.32);display:flex;align-items:center;justify-content:center;
+  margin-bottom:20px;color:var(--orange);font-weight:800;font-size:15px;
+}
+.pillar h3{font-size:17px;font-weight:800;margin-bottom:10px;letter-spacing:-.01em}
+.pillar p{font-size:14px;color:var(--muted)}
+
+/* ESCOPO */
+.scope{display:grid;gap:18px;margin-top:48px}
+.scope-block{
+  background:linear-gradient(180deg,var(--card2),var(--card));
+  border:1px solid var(--line);border-radius:20px;
+  padding:clamp(26px,4vw,38px);
+  transition:border-color .35s;
+}
+.scope-block:hover{border-color:rgba(242,78,0,.35)}
+.scope-head{display:flex;align-items:center;gap:18px;margin-bottom:22px}
+.badge{
+  min-width:40px;height:40px;border-radius:11px;
+  background:linear-gradient(135deg,var(--orange),var(--orange2));
+  color:#fff;font-weight:800;font-size:15px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 22px rgba(242,78,0,.4);
+}
+.scope-head h3{font-size:clamp(16px,2.1vw,20px);font-weight:800;letter-spacing:-.01em}
+.scope-head .tag{
+  margin-left:auto;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--orange);border:1px solid rgba(242,78,0,.35);background:var(--orange-soft);
+  padding:6px 13px;border-radius:100px;font-weight:800;white-space:nowrap;
+}
+.scope-block ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:11px 26px}
+.scope-block li{font-size:14px;color:var(--muted);padding-left:22px;position:relative}
+.scope-block li::before{content:"";position:absolute;left:0;top:10px;width:9px;height:2px;background:var(--orange)}
+
+/* TIMELINE */
+.timeline{margin-top:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.tl-item{
+  background:linear-gradient(180deg,var(--card2),var(--card));
+  border:1px solid var(--line);border-radius:18px;padding:26px;position:relative;
+}
+.tl-item .mo{
+  font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);
+  font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:10px;
+}
+.tl-item .mo::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 10px var(--orange)}
+.tl-item h4{font-size:15.5px;font-weight:800;margin-bottom:8px}
+.tl-item p{font-size:13.5px;color:var(--muted)}
+
+/* INVESTIMENTO */
+.invest-wrap{margin-top:48px;display:grid;grid-template-columns:1.15fr .85fr;gap:20px}
+.plan{
+  background:linear-gradient(160deg,rgba(242,78,0,.1),var(--card) 55%);
+  border:1px solid rgba(242,78,0,.5);border-radius:22px;
+  padding:clamp(30px,4.5vw,44px);position:relative;overflow:hidden;
+}
+.plan::after{
+  content:"";position:absolute;top:-140px;right:-140px;width:340px;height:340px;
+  background:rgba(242,78,0,.14);border-radius:50%;filter:blur(90px);
+}
+.plan .flag{
+  display:inline-block;background:var(--orange);color:#fff;font-size:10.5px;font-weight:800;
+  letter-spacing:.16em;text-transform:uppercase;
+  padding:7px 16px;border-radius:100px;margin-bottom:24px;
+  box-shadow:0 6px 22px rgba(242,78,0,.4);
+}
+.plan h3{font-size:clamp(19px,2.4vw,24px);font-weight:800;letter-spacing:-.01em;margin-bottom:6px}
+.plan .desc{font-size:14px;color:var(--muted);margin-bottom:28px;max-width:420px}
+.plan .price-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.plan .price{font-size:clamp(40px,5.5vw,56px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.plan .price small{font-size:18px;font-weight:800;color:var(--orange)}
+.plan .per{font-size:13px;color:var(--muted);font-weight:600}
+.plan .contract{
+  margin-top:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--orange);font-weight:800;
+}
+.plan ul{list-style:none;margin-top:28px;position:relative;z-index:1}
+.plan li{font-size:14px;color:var(--muted);padding:9px 0 9px 26px;position:relative;border-bottom:1px dashed rgba(255,255,255,.07)}
+.plan li:last-child{border-bottom:none}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--orange);font-weight:800}
+.plan li strong{color:var(--txt);font-weight:700}
+.invest-side{display:flex;flex-direction:column;gap:20px}
+.side-card{
+  background:linear-gradient(180deg,var(--card2),var(--card));
+  border:1px solid var(--line);border-radius:20px;padding:clamp(24px,3.5vw,32px);flex:1;
+}
+.side-card h4{font-size:14.5px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.side-card h4::before{content:"";width:16px;height:2px;background:var(--orange)}
+.side-card p{font-size:13.5px;color:var(--muted)}
+.side-card p strong{color:var(--txt)}
+.side-card .big{font-size:22px;font-weight:800;color:var(--txt);margin:6px 0 2px}
+.side-card .big em{font-style:normal;color:var(--orange)}
+
+/* PRÓXIMOS PASSOS */
+.steps{display:grid;gap:14px;margin-top:48px}
+.step{
+  display:flex;gap:20px;align-items:flex-start;
+  background:linear-gradient(180deg,var(--card2),var(--card));
+  border:1px solid var(--line);border-radius:18px;
+  padding:24px 28px;transition:border-color .35s,transform .35s;
+}
+.step:hover{border-color:rgba(242,78,0,.4);transform:translateX(6px)}
+.step .n{
+  min-width:38px;height:38px;border-radius:11px;
+  background:linear-gradient(135deg,var(--orange),var(--orange2));
+  color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;
+  font-size:14px;box-shadow:0 6px 20px rgba(242,78,0,.35);
+}
+.step h4{font-size:15.5px;font-weight:800;margin-bottom:4px}
+.step p{font-size:13.5px;color:var(--muted)}
+
+/* FOOTER */
+footer{
+  border-top:1px solid var(--line);
+  padding:clamp(44px,8vw,72px) 0;
+  position:relative;overflow:hidden;
+}
+footer .glow{width:460px;height:460px;background:rgba(242,78,0,.13);bottom:-300px;left:50%;transform:translateX(-50%)}
+.foot-inner{display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between}
+.foot-logo{font-weight:800;letter-spacing:.35em;font-size:24px;color:var(--orange)}
+.foot-logo span{display:block;font-size:9px;letter-spacing:.19em;color:var(--muted);font-weight:600;margin-top:5px}
+.foot-contact{font-size:13px;color:var(--muted);text-align:right;line-height:1.9}
+.foot-contact strong{color:var(--txt)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .85s ease,transform .85s ease}
+.reveal.on{opacity:1;transform:translateY(0)}
+.reveal.d1{transition-delay:.08s}
+.reveal.d2{transition-delay:.16s}
+.reveal.d3{transition-delay:.24s}
+
+@media(max-width:860px){
+  .invest-wrap{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .bar-row{grid-template-columns:1fr;gap:6px}
+  .bar-row .val{text-align:left}
+  .scope-head .tag{display:none}
+  .foot-contact{text-align:left}
+  .sec-head{flex-direction:column;gap:8px}
+}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="logo">FLUXE<span>ASSESSORIA DE MARKETING E VENDAS</span></div>
+    <div class="topbar-tag">Proposta <b>·</b> Pai e Filho Barbearia</div>
+  </div>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="glow g1"></div>
+  <div class="glow g2"></div>
+  <div class="hero-num">9</div>
+  <div class="container">
+    <div class="eyebrow reveal">Pai e Filho Barbearia · Farolândia</div>
+    <h1 class="reveal d1">Transformar 9 anos de legado em uma <em>agenda cheia todos os dias</em></h1>
+    <p class="sub reveal d2">Plano de gestão estratégica, produção de conteúdo e tráfego pago para consolidar a Pai e Filho como a barbearia mais lembrada da Farolândia e transformar alcance em agendamentos.</p>
+    <div class="meta reveal d3">
+      <div><span class="k">Cliente</span><strong>Pai e Filho Barbearia</strong></div>
+      <div><span class="k">Segmento</span><strong>Barbearia · Serviços</strong></div>
+      <div><span class="k">Contrato</span><strong>3 meses</strong></div>
+      <div><span class="k">Local</span><strong>Farolândia, Aracaju SE</strong></div>
+    </div>
+  </div>
+</header>
+
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span>Legado</span><span>Tradição</span><span>Estilo</span><span>9 anos de história</span><span>Posicionamento</span><span>Conteúdo</span><span>Tráfego pago</span><span>Agendamentos</span>
+    <span>Legado</span><span>Tradição</span><span>Estilo</span><span>9 anos de história</span><span>Posicionamento</span><span>Conteúdo</span><span>Tráfego pago</span><span>Agendamentos</span>
+  </div>
+</div>
+
+<!-- CONTEXTO -->
+<section>
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-index">01</div>
+      <div>
+        <div class="sec-label">Contexto</div>
+        <h2 class="sec-title">Uma marca madura, com base construída e identidade que poucas barbearias têm</h2>
+      </div>
+    </div>
+    <p class="sec-text reveal">A Pai e Filho chega a essa conversa em uma posição privilegiada. São 9 anos de história no bairro, quase 4,7 mil seguidores conquistados de forma orgânica, identidade visual profissional e um perfil estruturado com bio, destaques e agendamento funcionando. Esse é um patrimônio de marca que a maioria dos concorrentes ainda está tentando construir.</p>
+    <p class="sec-text reveal">O trabalho da Fluxe começa exatamente daqui: pegar essa base sólida e colocar método em cima dela, para que o alcance que o perfil já demonstra vire, de forma consistente, cadeira ocupada.</p>
+
+    <div class="stats">
+      <div class="stat reveal">
+        <div class="num" data-count="4689">0</div>
+        <div class="lbl">seguidores conquistados organicamente</div>
+      </div>
+      <div class="stat reveal d1">
+        <div class="num" data-count="529">0</div>
+        <div class="lbl">publicações e histórico de conteúdo ativo</div>
+      </div>
+      <div class="stat reveal d2">
+        <div class="num" data-count="9"><span>0</span></div>
+        <div class="lbl">anos de legado na Farolândia</div>
+      </div>
+      <div class="stat reveal d3">
+        <div class="num" data-count="16"><span>0</span><small> mil</small></div>
+        <div class="lbl">visualizações no melhor Reel do perfil</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- OPORTUNIDADE -->
+<section>
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-index">02</div>
+      <div>
+        <div class="sec-label">Oportunidade</div>
+        <h2 class="sec-title">O perfil já provou que consegue viralizar. Falta transformar isso em rotina.</h2>
+      </div>
+    </div>
+    <p class="sec-text reveal">Os números do próprio perfil mostram o caminho. Enquanto a maioria dos Reels alcança entre 3 e 6 mil visualizações, o conteúdo certo, no formato certo, chegou a 16 mil. Isso significa que existe um público local muito maior disponível, esperando o perfil aparecer com constância. Quando esse alcance é combinado com campanhas de agendamento no raio da Farolândia, cada visualização passa a ter um destino claro: o link de agendamento.</p>
+
+    <div class="chart-card reveal">
+      <h4>Alcance dos Reels: potencial comprovado pelo próprio perfil</h4>
+      <p>Comparativo de visualizações dos conteúdos recentes. O pico de 16 mil mostra o teto que a estratégia vai buscar de forma recorrente.</p>
+      <div class="bar-row">
+        <div class="name">Reels de menor alcance<small>conteúdos pontuais</small></div>
+        <div class="bar-track"><div class="bar-fill" data-w="11"></div></div>
+        <div class="val">1,7 mil</div>
+      </div>
+      <div class="bar-row">
+        <div class="name">Média atual dos Reels<small>faixa mais frequente</small></div>
+        <div class="bar-track"><div class="bar-fill" data-w="30"></div></div>
+        <div class="val">3 a 6 mil</div>
+      </div>
+      <div class="bar-row">
+        <div class="name">Melhor Reel do perfil<small>humor + timing certo</small></div>
+        <div class="bar-track"><div class="bar-fill hot" data-w="100"></div></div>
+        <div class="val hot">16 mil</div>
+      </div>
+      <div class="chart-note"><strong>Leitura estratégica:</strong> o melhor conteúdo alcançou mais de 3 vezes a base de seguidores. A fórmula existe e já foi validada pelo próprio público. Nosso trabalho é replicá-la com método, frequência e distribuição paga.</div>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar reveal">
+        <div class="icon">01</div>
+        <h3>Constância antes de tudo</h3>
+        <p>Calendário editorial definido, com frequência fixa de Reels combinando os pilares que o público já aprovou: humor, técnica e bastidores.</p>
+      </div>
+      <div class="pillar reveal d1">
+        <div class="icon">02</div>
+        <h3>Alcance com destino</h3>
+        <p>Campanhas geolocalizadas na Farolândia e região, levando quem assiste direto para o agendamento, com resultado medido em cliques e horários marcados.</p>
+      </div>
+      <div class="pillar reveal d2">
+        <div class="icon">03</div>
+        <h3>Autoridade que converte</h3>
+        <p>Prova social recorrente: resultados de cortes, depoimentos e o peso dos 9 anos de legado trabalhados como argumento de escolha.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ESCOPO -->
+<section>
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-index">03</div>
+      <div>
+        <div class="sec-label">Escopo de Trabalho</div>
+        <h2 class="sec-title">O que a Fluxe entrega mês a mês</h2>
+      </div>
+    </div>
+
+    <div class="scope">
+      <div class="scope-block reveal">
+        <div class="scope-head">
+          <div class="badge">1</div>
+          <h3>Estratégia e calendário editorial</h3>
+          <div class="tag">Base do projeto</div>
+        </div>
+        <ul>
+          <li>Definição da linha editorial sobre os pilares validados</li>
+          <li>Planejamento de pautas mensais</li>
+          <li>Frequência definida de Reels por semana</li>
+          <li>Aproveitamento de datas e momentos sazonais</li>
+          <li>Roteirização com gancho, desenvolvimento e fechamento</li>
+          <li>Direcionamento de gravações para a equipe</li>
+        </ul>
+      </div>
+
+      <div class="scope-block reveal">
+        <div class="scope-head">
+          <div class="badge">2</div>
+          <h3>Gestão do Instagram</h3>
+          <div class="tag">Operação</div>
+        </div>
+        <ul>
+          <li>Edição estratégica dos conteúdos</li>
+          <li>Publicação e organização do feed</li>
+          <li>Legendas com chamadas para agendamento</li>
+          <li>Estrutura de ganchos nos primeiros segundos</li>
+          <li>Produção de conteúdo de prova social</li>
+          <li>Ajustes contínuos de posicionamento</li>
+        </ul>
+      </div>
+
+      <div class="scope-block reveal">
+        <div class="scope-head">
+          <div class="badge">3</div>
+          <h3>Gestão de tráfego pago</h3>
+          <div class="tag">Meta Ads</div>
+        </div>
+        <ul>
+          <li>Campanhas de agendamento geolocalizadas</li>
+          <li>Impulsionamento dos melhores conteúdos</li>
+          <li>Públicos por raio, interesse e comportamento</li>
+          <li>Uso dos Reels como criativos das campanhas</li>
+          <li>Testes e otimizações semanais</li>
+          <li>Acompanhamento de cliques e conversões no link</li>
+        </ul>
+      </div>
+
+      <div class="scope-block reveal">
+        <div class="scope-head">
+          <div class="badge">4</div>
+          <h3>Acompanhamento estratégico</h3>
+          <div class="tag">Contínuo</div>
+        </div>
+        <ul>
+          <li>Análise de desempenho de conteúdos e campanhas</li>
+          <li>Identificação do que gera mais agendamentos</li>
+          <li>Relatórios periódicos de resultado</li>
+          <li>Reuniões de alinhamento ao longo do contrato</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="mo">Mês 01</div>
+        <h4>Estruturação</h4>
+        <p>Alinhamento, calendário editorial, organização do perfil e ativação das primeiras campanhas.</p>
+      </div>
+      <div class="tl-item reveal d1">
+        <div class="mo">Mês 02</div>
+        <h4>Tração</h4>
+        <p>Rotina de conteúdo rodando, testes de criativos e otimização das campanhas com base nos primeiros dados.</p>
+      </div>
+      <div class="tl-item reveal d2">
+        <div class="mo">Mês 03</div>
+        <h4>Consolidação</h4>
+        <p>Escala do que performou melhor, fortalecimento da prova social e leitura completa de resultados.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- INVESTIMENTO -->
+<section>
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-index">04</div>
+      <div>
+        <div class="sec-label">Investimento</div>
+        <h2 class="sec-title">Condições para a Pai e Filho Barbearia</h2>
+      </div>
+    </div>
+
+    <div class="invest-wrap">
+      <div class="plan reveal">
+        <div class="flag">Plano Completo</div>
+        <h3>Estratégia + Conteúdo + Tráfego</h3>
+        <div class="desc">Tudo o que está descrito no escopo, em um único plano de crescimento para a barbearia.</div>
+        <div class="price-row">
+          <div class="price">R$ 1.500<small>,00</small></div>
+          <div class="per">/ mês</div>
+        </div>
+        <div class="contract">Contrato de 3 meses</div>
+        <ul>
+          <li><strong>Estratégia e calendário editorial</strong> com pautas mensais</li>
+          <li><strong>Gestão completa do Instagram</strong> com edição e publicação</li>
+          <li><strong>Gestão de tráfego pago</strong> focada em agendamentos</li>
+          <li><strong>Prova social e autoridade</strong> trabalhadas de forma recorrente</li>
+          <li><strong>Relatórios e reuniões</strong> de acompanhamento</li>
+        </ul>
+      </div>
+
+      <div class="invest-side">
+        <div class="side-card reveal d1">
+          <h4>Verba de anúncios</h4>
+          <p>O investimento em anúncios é pago diretamente à plataforma e não está incluso no valor de gestão.</p>
+          <div class="big">R$ 400 a R$ 800 <em>/ mês</em></div>
+          <p>Sugestão inicial, calibrada ao longo das primeiras semanas conforme o custo por agendamento.</p>
+        </div>
+        <div class="side-card reveal d2">
+          <h4>Forma de pagamento</h4>
+          <p><strong>Mensalidade de R$ 1.500,00</strong>, com primeira parcela na assinatura do contrato e demais a cada 30 dias.</p>
+        </div>
+        <div class="side-card reveal d3">
+          <h4>Por que 3 meses</h4>
+          <p>É o ciclo necessário para estruturar a rotina de conteúdo, validar campanhas e consolidar um fluxo previsível de agendamentos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PRÓXIMOS PASSOS -->
+<section>
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-index">05</div>
+      <div>
+        <div class="sec-label">Como Avançamos</div>
+        <h2 class="sec-title">Próximos passos</h2>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step reveal">
+        <div class="n">1</div>
+        <div>
+          <h4>Confirmação da proposta</h4>
+          <p>Aprovação do plano e das condições de investimento.</p>
+        </div>
+      </div>
+      <div class="step reveal d1">
+        <div class="n">2</div>
+        <div>
+          <h4>Assinatura e pagamento</h4>
+          <p>Formalização do contrato de 3 meses e primeira mensalidade.</p>
+        </div>
+      </div>
+      <div class="step reveal d2">
+        <div class="n">3</div>
+        <div>
+          <h4>Reunião de alinhamento</h4>
+          <p>Coleta de acessos, definição do calendário editorial e prioridades do primeiro mês.</p>
+        </div>
+      </div>
+      <div class="step reveal d3">
+        <div class="n">4</div>
+        <div>
+          <h4>Início da operação</h4>
+          <p>Rotina de conteúdo ativada e primeiras campanhas de agendamento no ar.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="glow"></div>
+  <div class="container foot-inner">
+    <div class="foot-logo">FLUXE<span>ASSESSORIA DE MARKETING E VENDAS</span></div>
+    <div class="foot-contact">
+      <strong>Fluxe Assessoria de Marketing e Vendas</strong><br>
+      Aracaju, Sergipe<br>
+      Proposta válida por 15 dias
+    </div>
+  </div>
+</footer>
+
+<script>
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('on');
+      e.target.querySelectorAll('.bar-fill').forEach(b=>{b.style.width=b.dataset.w+'%'});
+      const num=e.target.querySelector('.num[data-count]');
+      if(num&&!num.dataset.done){
+        num.dataset.done=1;
+        const target=+num.dataset.count;
+        const span=num.querySelector('span');
+        const dur=1400,start=performance.now();
+        const fmt=n=>n.toLocaleString('pt-BR');
+        const tick=t=>{
+          const p=Math.min((t-start)/dur,1);
+          const v=Math.round(target*(1-Math.pow(1-p,3)));
+          if(span){span.textContent=fmt(v)}else{num.textContent=fmt(v)}
+          if(p<1)requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
